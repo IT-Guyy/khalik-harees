@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Privacy and security by design (CPIT-425):
+  - Content-Security-Policy: scripts and styles come only from this site, fonts from
+    Google Fonts. The one data connection allowed is docs.google.com, used once at the
+    end to send the anonymous answers to the team's private Google Form.
+  - No cookies, no localStorage/sessionStorage, no analytics. Answers live in memory until sent.
+-->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>خلك حريص | تقدر تكشف رسالة البنك المزيّفة؟</title>
+<meta name="description" content="تحدي سريع، 3 دقائق، بدون تسجيل: تقدر تكشف رسالة البنك المزيّفة؟">
+<meta property="og:title" content="تقدر تكشف رسالة البنك المزيّفة؟">
+<meta property="og:description" content="تحدي سريع، 3 دقائق، بدون تسجيل.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/phone.js" defer></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/share.js" defer></script>
+<script src="assets/activity.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#app">انتقل للمحتوى</a>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="36" height="36"><strong>خلك حريص</strong></a>
+    <!-- The guide is linked only after the results, so people answer the first questions before reading any tips. -->
+    <div class="header-tools">
+      <nav class="nav" aria-label="روابط الموقع"><a href="privacy.html">الخصوصية</a></nav>
+      <button type="button" class="theme-toggle" id="themeToggle" hidden>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <span class="theme-label">مظهر فاتح</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="notice" id="siteNotice" role="note" hidden></div>
+<noscript><div class="notice">فعّل JavaScript في المتصفح عشان يشتغل التحدي.</div></noscript>
+
+<div class="progress-band" id="progress" hidden aria-hidden="true">
+  <div class="inner">
+    <div class="progress-top"><span id="progLabel"></span><span id="progCount" class="ltr"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<main id="app">
+  <!-- ===== Start: hero + short consent. Teaches nothing, so the first answers stay honest. ===== -->
+  <section class="screen band dark" data-screen="start">
+    <div class="inner hero">
+      <div>
+        <span class="kicker">3 دقائق بس</span>
+        <h1 tabindex="-1">تقدر تكشف رسالة البنك المزيّفة؟</h1>
+        <p class="lead">جاوب 4 أسئلة، اقرأ دقيقة وحدة، وجاوب نفس الأسئلة مرة ثانية. بعدها تشوف نتيجتك.</p>
+        <ul class="chips"><li>بدون تسجيل</li><li>ما نطلب بياناتك</li><li>نتيجتك تطلع فورًا</li></ul>
+        <div class="consent-box">
+          <p>تحدي من طلاب أمن المعلومات، والمشاركة اختيارية. ما نطلب أي بيانات شخصية، والنتائج تُستخدم كأرقام إجمالية فقط. <a href="privacy.html">تفاصيل الخصوصية</a></p>
+          <label class="check"><input type="checkbox" id="consent"><span>عمري 18 سنة أو أكثر، وأوافق على المشاركة.</span></label>
+          <div class="actions"><button type="button" class="btn-mint" id="btnStart" disabled>ابدأ التحدي</button></div>
+          <p class="decline">ما تبي تشارك؟ <a href="learn.html">تقدر تقرأ الدليل مباشرة</a>.</p>
+        </div>
+      </div>
+      <div data-phone='{"type":"sms","sender":"RiyadBank","initial":"R","sub":"رسالة نصية","when":"اليوم 10:24 ص","messages":["تم إيقاف بطاقتك مؤقتًا. لإعادة تفعيلها اضغط الرابط خلال ساعتين: riyadbank-card.example"],"stamp":{"kind":"ask","text":"حقيقية ولا مزيّفة؟"}}'></div>
+    </div>
+  </section>
+
+  <div id="slotWarm"></div>
+
+  <!-- ===== The 60–90 second read. Same text as 02 and 03. ===== -->
+  <section class="screen band dark" data-screen="content" hidden>
+    <div class="inner">
+      <h2 tabindex="-1">3 قواعد تحمي فلوسك</h2>
+      <p class="muted">المحتال يتكلم باسم البنك، وهدفه رمز التحقق أو بياناتك.</p>
+      <div class="rules">
+        <div class="rule"><span class="num">1</span><h3>تأكد بنفسك، مو من الرسالة</h3><p>افتح تطبيق البنك، أو اتصل بالرقم اللي على بطاقتك.</p></div>
+        <div class="rule"><span class="num">2</span><h3>الرمز وكلمة المرور لك وحدك</h3><p>البنك ما يطلبها أبدًا، حتى لو المتصل يعرف اسمك وبياناتك.</p></div>
+        <div class="rule"><span class="num">3</span><h3>استعجال وتهديد؟ وقّف</h3><p>مثل «خلال 24 ساعة» أو «سيُغلق حسابك». هدفها تستعجلك، فوقّف وتأكد.</p></div>
+      </div>
+      <p class="warn-line">اسم المرسل ممكن يُزوَّر حتى داخل محادثة البنك، فالمهم وش تطلب الرسالة.</p>
+      <h3 class="compare-title">نفس المرسل، وش الفرق؟</h3>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>رسالة احتيال</h3>
+          <div data-phone='{"type":"sms","sender":"SNB-AlAhli","initial":"S","sub":"رسالة نصية","when":"اليوم","messages":["بطاقتك موقوفة. لتفعيلها خلال ساعتين أدخل بيانات البطاقة ورمز التحقق: alahli-verify.example"],"stamp":{"kind":"fraud","text":"احتيال"}}'></div>
+          <ul class="points fraud"><li>مهلة وتهديد</li><li>رابط غريب</li><li>تطلب البطاقة والرمز</li></ul>
+        </div>
+        <div class="compare-col">
+          <h3>رسالة سليمة</h3>
+          <div data-phone='{"type":"sms","sender":"SNB-AlAhli","initial":"S","sub":"رسالة نصية","when":"اليوم","messages":["شراء بـ 150 ريال من بطاقتك المنتهية بـ 1234. لم تكن أنت؟ تواصل معنا عبر التطبيق أو الرقم على بطاقتك."],"stamp":{"kind":"safe","text":"سليمة"}}'></div>
+          <ul class="points safe"><li>ما تطلب شي</li><li>بدون رابط</li><li>تحيلك للتطبيق</li></ul>
+        </div>
+      </div>
+      <div class="after-compare">
+        <p><b>شاك؟</b> لا ترد، افتح تطبيق البنك.</p>
+        <p><b>شاركت بياناتك؟</b> كلّم البنك فورًا على رقمه الرسمي ووقّف البطاقة، وغيّر كلمة المرور.</p>
+      </div>
+      <div class="actions"><button type="button" class="next">كمّل للأسئلة</button></div>
+    </div>
+  </section>
+
+  <div id="slotPost"></div>
+
+  <!-- ===== Results (shown only on this device) ===== -->
+  <section class="screen" data-screen="results" hidden>
+    <div class="band dark">
+      <div class="inner result-head">
+        <div>
+          <h2 tabindex="-1" id="resultMsg"></h2>
+          <div class="big-figs" id="bigFigs"></div>
+          <p class="muted small" id="confLine"></p>
+          <div class="send-status" id="sendStatus" role="status"></div>
+        </div>
+        <div class="dumbbell" id="dumbbell" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="band results-answers">
+      <div class="inner">
+        <h2>شرح الإجابات</h2>
+        <p class="muted small">نتيجتك تظهر على هذا الجهاز فقط.</p>
+        <div class="answers" id="answers"></div>
+      </div>
+    </div>
+    <div class="band mint-band" data-share>
+      <div class="inner share-panel">
+        <div>
+          <h2>3 قواعد احفظها</h2>
+          <ol class="recap"><li>تأكد بنفسك، مو من الرسالة</li><li>الرمز وكلمة المرور لك وحدك</li><li>استعجال وتهديد؟ وقّف وتأكد</li></ol>
+        </div>
+        <div>
+          <p><b>أرسل القواعد لأهلك، خصوصًا كبار السن.</b></p>
+          <div class="share-text"></div>
+          <div class="actions">
+            <a class="btn btn-wa" data-share-whatsapp href="#" target="_blank" rel="noopener noreferrer">أرسلها واتساب</a>
+            <button type="button" class="btn-ghost" data-share-copy>انسخ الرسالة</button>
+          </div>
+          <p class="copy-msg" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="band dark">
+      <div class="inner">
+        <h2>تبي تعرف أكثر؟</h2>
+        <p class="lead">أشهر 5 حيل باسم البنوك، وتمرين تكشف فيه رسالة مزيّفة، ووش تسوي لو وقعت.</p>
+        <a class="btn btn-mint" href="learn.html">افتح الدليل</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>مشروع توعوي طلابي، مقرر أمن المعلومات <span class="ltr">(CPIT-425)</span>.</p>
+    <p>حملة طلابية مستقلة، لا تتبع أي بنك ولا الحملة الرسمية للبنوك. الأمثلة توضيحية وروابطها لا تعمل.</p>
+  </div>
+</footer>
+</body>
+</html>
