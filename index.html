@@ -15,9 +15,9 @@
       content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>خلك حريص | تقدر تكشف رسالة البنك المزيّفة؟</title>
-<meta name="description" content="تحدي سريع، 3 دقائق، بدون تسجيل: تقدر تكشف رسالة البنك المزيّفة؟">
+<meta name="description" content="اختبر نفسك في 3 دقائق، بدون تسجيل: تقدر تكشف رسالة البنك المزيّفة؟">
 <meta property="og:title" content="تقدر تكشف رسالة البنك المزيّفة؟">
-<meta property="og:description" content="تحدي سريع، 3 دقائق، بدون تسجيل.">
+<meta property="og:description" content="حملة توعوية، 3 دقائق، بدون تسجيل.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
   </div>
 </header>
 <div class="notice" id="siteNotice" role="note" hidden></div>
-<noscript><div class="notice">فعّل JavaScript في المتصفح عشان يشتغل التحدي.</div></noscript>
+<noscript><div class="notice">فعّل JavaScript في المتصفح عشان يشتغل الاختبار.</div></noscript>
 
 <div class="progress-band" id="progress" hidden aria-hidden="true">
   <div class="inner">
@@ -63,16 +63,21 @@
       <div>
         <span class="kicker">3 دقائق بس</span>
         <h1 tabindex="-1">تقدر تكشف رسالة البنك المزيّفة؟</h1>
-        <p class="lead">جاوب 4 أسئلة، اقرأ دقيقة وحدة، وجاوب نفس الأسئلة مرة ثانية. بعدها تشوف نتيجتك.</p>
+        <p class="lead">رسائل الاحتيال باسم البنوك صارت تشبه الحقيقية لدرجة إنها تخدع أي أحد. هنا تختبر نفسك وتتعلم كيف تفرّق بينها، بخطوات سهلة:</p>
+        <ol class="how">
+          <li>نوريك 4 مواقف وصلت باسم بنوك، رسائل ومكالمات، وتختار وش بتسوي في كل موقف.</li>
+          <li>تقرأ 3 نصائح قصيرة، تاخذ منك دقيقة وحدة بس.</li>
+          <li>ترجع لنفس المواقف، وتشوف بنفسك كم تحسّنت.</li>
+        </ol>
         <ul class="chips"><li>بدون تسجيل</li><li>ما نطلب بياناتك</li><li>نتيجتك تطلع فورًا</li></ul>
         <div class="consent-box">
-          <p>تحدي من طلاب أمن المعلومات، والمشاركة اختيارية. ما نطلب أي بيانات شخصية، والنتائج تُستخدم كأرقام إجمالية فقط. <a href="privacy.html">تفاصيل الخصوصية</a></p>
+          <p>هذي حملة توعوية من طلاب في مقرر أمن المعلومات. مشاركتك اختيارية، وتقدر توقف في أي وقت. ما نسألك عن اسمك أو رقمك أو أي بيانات بنكية، وإجاباتك ما تنربط فيك: نجمعها مع إجابات الكل ونطلع منها نسب عامة بس. <a href="privacy.html">تفاصيل الخصوصية</a></p>
           <label class="check"><input type="checkbox" id="consent"><span>عمري 18 سنة أو أكثر، وأوافق على المشاركة.</span></label>
-          <div class="actions"><button type="button" class="btn-mint" id="btnStart" disabled>ابدأ التحدي</button></div>
+          <div class="actions"><button type="button" class="btn-mint" id="btnStart" disabled>ابدأ الآن</button></div>
           <p class="decline">ما تبي تشارك؟ <a href="learn.html">تقدر تقرأ الدليل مباشرة</a>.</p>
         </div>
       </div>
-      <div data-phone='{"type":"sms","sender":"RiyadBank","initial":"R","sub":"رسالة نصية","when":"اليوم 10:24 ص","messages":["تم إيقاف بطاقتك مؤقتًا. لإعادة تفعيلها اضغط الرابط خلال ساعتين: riyadbank-card.example"],"stamp":{"kind":"ask","text":"حقيقية ولا مزيّفة؟"}}'></div>
+      <div data-phone='{"type":"sms","sender":"RiyadBank","initial":"R","sub":"رسالة نصية","when":"اليوم 10:24 ص","messages":["تم إيقاف بطاقتك مؤقتًا. لإعادة تفعيلها اضغط الرابط قبل الساعة 12 ظهرًا: riyadbank-card.example"],"stamp":{"kind":"ask","text":"حقيقية ولا مزيّفة؟"}}'></div>
     </div>
   </section>
 
@@ -88,12 +93,12 @@
         <div class="rule"><span class="num">2</span><h3>الرمز وكلمة المرور لك وحدك</h3><p>البنك ما يطلبها أبدًا، حتى لو المتصل يعرف اسمك وبياناتك.</p></div>
         <div class="rule"><span class="num">3</span><h3>استعجال وتهديد؟ وقّف</h3><p>مثل «خلال 24 ساعة» أو «سيُغلق حسابك». هدفها تستعجلك، فوقّف وتأكد.</p></div>
       </div>
-      <p class="warn-line">اسم المرسل ممكن يُزوَّر حتى داخل محادثة البنك، فالمهم وش تطلب الرسالة.</p>
+      <div class="warn-line"><h3>انتبه: اسم البنك لحاله ما يكفي</h3><p>المحتال يقدر يرسل رسالته باسم البنك، وأحيانًا تطلع لك في نفس المحادثة اللي فيها رسائل البنك الحقيقية. لا تحكم على الرسالة من اسم المرسل، احكم عليها من طلبها: إذا طلبت منك رمز التحقق أو بيانات بطاقتك أو تضغط على رابط، فهي احتيال.</p></div>
       <h3 class="compare-title">نفس المرسل، وش الفرق؟</h3>
       <div class="compare">
         <div class="compare-col">
           <h3>رسالة احتيال</h3>
-          <div data-phone='{"type":"sms","sender":"SNB-AlAhli","initial":"S","sub":"رسالة نصية","when":"اليوم","messages":["بطاقتك موقوفة. لتفعيلها خلال ساعتين أدخل بيانات البطاقة ورمز التحقق: alahli-verify.example"],"stamp":{"kind":"fraud","text":"احتيال"}}'></div>
+          <div data-phone='{"type":"sms","sender":"SNB-AlAhli","initial":"S","sub":"رسالة نصية","when":"اليوم","messages":["بطاقتك موقوفة. لتفعيلها خلال 24 ساعة أدخل بيانات البطاقة ورمز التحقق: alahli-verify.example"],"stamp":{"kind":"fraud","text":"احتيال"}}'></div>
           <ul class="points fraud"><li>مهلة وتهديد</li><li>رابط غريب</li><li>تطلب البطاقة والرمز</li></ul>
         </div>
         <div class="compare-col">
