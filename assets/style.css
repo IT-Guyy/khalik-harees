@@ -218,7 +218,7 @@ a.btn-mint, .btn-mint, a.btn-wa, .btn-wa { background: var(--accent); color: var
 .chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border-radius: 99px; padding: 7px 16px; font-size: .85rem; font-weight: 600; color: var(--text); box-shadow: var(--card-shadow); }
 .chips li::before { content: ""; flex: none; width: 6px; height: 11px; margin: 0 3px 3px; border: solid var(--accent-bright); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .consent-box { margin-top: 32px; background: var(--card); border-radius: var(--radius); padding: 24px 26px; max-width: 34em; box-shadow: var(--card-shadow); }
-.consent-box p { font-size: .85rem; color: var(--muted); margin-bottom: 16px; }
+.consent-box p { font-size: .92rem; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
 .check { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; font-weight: 600; color: var(--text); padding-top: 16px; box-shadow: inset 0 1px 0 var(--sep); }
 .check input { width: 26px; height: 26px; margin: 3px 0 0; accent-color: var(--accent); flex: none; cursor: pointer; }
 .consent-box .actions { margin-top: 20px; }
@@ -375,8 +375,22 @@ fieldset.invalid .scale, fieldset.invalid .pill-opts, fieldset.invalid .opts { b
 .rule .num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 18px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem; line-height: 1; }
 .rule h3 { margin-bottom: 8px; }
 .rule p { margin: 0; font-size: .95rem; color: var(--muted); }
-.warn-line { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border-radius: 18px; padding: 18px 22px; font-weight: 600; color: var(--text); box-shadow: var(--card-shadow); }
-.warn-line::before { content: "!"; flex: none; width: 28px; height: 28px; margin-top: 3px; border-radius: 50%; background: var(--fraud); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; line-height: 1; }
+/* Key warning on the reading screen: a tinted callout with a title, hard to skip */
+.warn-line {
+  position: relative; margin: 8px 0 0; padding: 24px 28px; padding-inline-start: 76px;
+  background: var(--card); background: color-mix(in srgb, var(--fraud) 9%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--fraud) 35%, transparent); border-inline-start: 5px solid var(--fraud);
+  border-radius: 20px; color: var(--text); box-shadow: var(--card-shadow);
+}
+.warn-line::before { content: "!"; position: absolute; inset-inline-start: 22px; top: 24px; width: 38px; height: 38px; border-radius: 50%; background: var(--fraud); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; line-height: 1; }
+.warn-line h3 { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.4; }
+.warn-line p { margin: 0; color: var(--text); }
+@media (max-width: 600px) { .warn-line { padding: 20px; padding-inline-start: 20px; padding-top: 70px; } .warn-line::before { inset-inline-start: 20px; top: 20px; } }
+
+/* Start page: how it works, three numbered steps */
+.how { list-style: none; counter-reset: how; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; max-width: 34em; }
+.how li { counter-increment: how; position: relative; padding-inline-start: 48px; min-height: 34px; color: var(--text); line-height: 1.55; }
+.how li::before { content: counter(how); position: absolute; inset-inline-start: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-bright); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .85rem; line-height: 1; }
 .compare-title { text-align: center; margin-top: 64px; font-size: clamp(1.3rem, 1rem + 1vw, 1.6rem); }
 .compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 28px; }
 @media (min-width: 760px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
