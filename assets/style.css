@@ -35,7 +35,7 @@
   --sep: #d8d8dc;              /* separators inside cards and lists */
   --hair: rgba(0, 0, 0, .1);   /* header / footer hairline */
   --text: #1d1d1f;
-  --muted: #636366;            /* secondary text, 5.3:1 on the ground */
+  --muted: #3a3a3c;            /* secondary text, about 10:1 on the ground */
   --fill: rgba(120, 120, 128, .12);
   --fill-hover: rgba(120, 120, 128, .2);
   --track: rgba(120, 120, 128, .2);
@@ -74,7 +74,7 @@
     color-scheme: dark;
     --bg: #000000; --bg-alt: #161617; --card: #1c1c1e; --card-hover: #242426;
     --card-alt: #2c2c2e; --card-alt-hover: #3a3a3c; --sep: #38383a; --hair: rgba(255, 255, 255, .12);
-    --text: #f5f5f7; --muted: #98989d;
+    --text: #f5f5f7; --muted: #d1d1d6;
     --fill: rgba(120, 120, 128, .24); --fill-hover: rgba(120, 120, 128, .32); --track: rgba(120, 120, 128, .32);
     --seg-track: rgba(118, 118, 128, .24);
     --accent: #0071e3; --accent-hover: #147ce5; --accent-ink: #ffffff; --accent-bright: #0a84ff;
@@ -93,7 +93,7 @@
   color-scheme: dark;
   --bg: #000000; --bg-alt: #161617; --card: #1c1c1e; --card-hover: #242426;
   --card-alt: #2c2c2e; --card-alt-hover: #3a3a3c; --sep: #38383a; --hair: rgba(255, 255, 255, .12);
-  --text: #f5f5f7; --muted: #98989d;
+  --text: #f5f5f7; --muted: #d1d1d6;
   --fill: rgba(120, 120, 128, .24); --fill-hover: rgba(120, 120, 128, .32); --track: rgba(120, 120, 128, .32);
   --seg-track: rgba(118, 118, 128, .24);
   --accent: #0071e3; --accent-hover: #147ce5; --accent-ink: #ffffff; --accent-bright: #0a84ff;
